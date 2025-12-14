@@ -1,0 +1,53 @@
+<odoo>
+    <record id="view_ipc_test_type_tree" model="ir.ui.view">
+        <field name="name">ipc.test.type.list</field>
+        <field name="model">ipc.test.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="parameter"/>
+                <field name="category_id"/>
+                <field name="is_mandatory"/>
+                <field name="result_type"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ipc_test_type_form" model="ir.ui.view">
+        <field name="name">ipc.test.type.form</field>
+        <field name="model">ipc.test.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="parameter" placeholder="e.g. Hardness Test"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="linked_stage_id"/>
+                            <field name="is_mandatory"/>
+                        </group>
+                        <group>
+                            <field name="result_type"/>
+                            <field name="min_value" invisible="result_type not in ('range', 'numeric')"/>
+                            <field name="max_value" invisible="result_type not in ('range', 'numeric')"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Instructions">
+                            <field name="notes" placeholder="Add instructions for the operator..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ipc_test_type" model="ir.actions.act_window">
+        <field name="name">IPC Test Types Library</field>
+        <field name="res_model">ipc.test.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

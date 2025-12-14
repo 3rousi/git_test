@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_form_res_partner_inherit" model="ir.ui.view">
+        <field name="name">view.form.res.partner.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group//group[2]" position="inside">
+                <field name="apis" invisible="not supplier_rank"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Certificates" invisible="not apis">
+                    <field name="certificate_ids">
+                        <list editable="bottom">
+                            <field name="certificate_id" options="{'no_create':1}"/>
+                            <field name="issuer"/>
+                            <field name="issue_date"/>
+                            <field name="expiration_date"/>
+                            <field name="certificate_pdf" filename="certificate_pdf_name"/>
+                            <field name="certificate_pdf_name" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

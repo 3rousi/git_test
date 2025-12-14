@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ipc_test_type_user,ipc.test.type.user,model_ipc_test_type,mrp.group_mrp_user,1,1,1,0
+access_ipc_test_type_manager,ipc.test.type.manager,model_ipc_test_type,mrp.group_mrp_manager,1,1,1,1
+access_ipc_test_category_user,ipc.test.category.user,model_ipc_test_category,mrp.group_mrp_user,1,1,1,0
+access_ipc_test_category_manager,ipc.test.category.manager,model_ipc_test_category,mrp.group_mrp_manager,1,1,1,1
+access_ipc_check_user,ipc.check.user,model_ipc_check,mrp.group_mrp_user,1,1,1,1

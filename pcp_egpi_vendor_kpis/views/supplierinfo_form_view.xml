@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+     <record id="product_supplierinfo_form_view_inherited" model="ir.ui.view">
+        <field name="name">product.supplierinfo.form.view.inherited</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group"
+                   position="after">
+                <group>
+                    <group string="KPIs">
+                        <field name="kpis_line_ids" nolabel="1" >
+                            <list editable="bottom">
+                                <field name="Kpi_id" options="{'no_create':1}"/>
+                                <field name="progress" widget="progressbar" options="{'editable':True}"/>
+                            </list>
+                        </field>
+                        <field name="total_kpis"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

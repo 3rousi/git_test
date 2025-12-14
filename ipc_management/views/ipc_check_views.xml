@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ipc_check_tree" model="ir.ui.view">
+        <field name="name">ipc.check.tree</field>
+        <field name="model">ipc.check</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="workorder_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ipc_check_form" model="ir.ui.view">
+        <field name="name">ipc.check.form</field>
+        <field name="model">ipc.check</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pass" type="object" string="Pass" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_fail" type="object" string="Fail" class="btn-danger" invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="todo,in_progress,pass,fail"/>
+                </header>
+                <sheet>
+                    <h2><field name="name"/></h2>
+                    <group>
+                        <group>
+                            <field name="workorder_id"/>
+                            <field name="product_id"/>
+                            <field name="ipc_test_type_id"/>
+                        </group>
+                        <group>
+                            <label for="min_value" string="Acceptance Criteria" invisible="expected_result_type not in ('numeric', 'range')"/>
+                            <div invisible="expected_result_type not in ('numeric', 'range')">
+                                <field name="min_value" readonly="1" class="oe_inline"/> - <field name="max_value" readonly="1" class="oe_inline"/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Result Entry">
+                            <group>
+                                <field name="result_numeric" invisible="expected_result_type not in ('numeric', 'range')"/>
+                                <field name="result_passfail" invisible="expected_result_type != 'pass_fail'"/>
+                                <field name="result_text" invisible="expected_result_type != 'text'"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_ipc_check" model="ir.actions.act_window">
+        <field name="name">IPC Checks</field>
+        <field name="res_model">ipc.check</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_action_ipc_check"
+        name="IPC Checks"
+        parent="ipc_management.menu_ipc_root"
+        action="action_ipc_check"
+        sequence="20"/>
+</odoo>

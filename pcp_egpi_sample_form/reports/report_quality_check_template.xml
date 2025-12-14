@@ -1,0 +1,349 @@
+<odoo>
+    <template id="report_quality_check_template">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="header" style="padding: 20px 0;">
+                    <div class="row" style="align-items:flex-start;">
+                        <div class="col-auto">
+                            <img src="/pcp_egpi_sample_form/static/description/egpi_logo.jpeg"
+                                 class="logo"/>
+                        </div>
+                        <div class="col">
+                            <div style="float:right; text-align:left; border:2px solid #000; padding:10px 12px;">
+                                <div>Effective Date :
+                                    <span t-field="o.effective_date"/>
+                                </div>
+                                <div>Review Date :
+                                    <span t-field="o.review_date"/>
+                                </div>
+                                <div>Version no. :
+                                    <span t-field="o.version_no"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <!-- Left: Report No. -->
+                        <div class="col-auto" style="margin-right:60px;">
+                            <div style="text-align:left;">
+                                <span t-field="o.report_no"/>
+                                <span>:Report No. رقم التقرير</span>
+                            </div>
+                        </div>
+                        <!-- Center: Title box -->
+                        <div class="col-auto" style="margin-right:60px;">
+                            <div style="text-align:center; font-weight:700; border:2px solid #000; padding: 10px;">
+                                <div style="font-size:14px">طلب فحـص حالات الحـيـود وعـدم المـطـابـقـة</div>
+                                <div style="font-size:13px">
+                                    Deviation / Incident and non-conformance
+                                    <br/>
+                                    Investigation Request
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Department/Section/Date -->
+                        <div class="col-auto" style="margin-right:60px;">
+                            <div style="text-align:right;">
+                                <div>
+                                    <span t-field="o.department_id"/>
+                                    <span>:إدارة (Department)</span>
+                                </div>
+                                <div>
+                                    <span t-field="o.department_id"/>
+                                    <span>:القسم (Section)</span>
+                                </div>
+                                <div>
+                                    <span t-field="o.review_date"/>
+                                    <span>:التاريخ (Date)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br/>
+                <br/>
+                <!-- Section 1: Deviation / Incident and non-conformance -->
+                <div class="body" style="break-before: page;">
+                    <div class="boxed" style="border: 3px solid #000; padding: 5px">
+                        <div class="section-title" style="text-align:right;" dir="rtl">
+                            <span style="padding: 5px; font-weight:bold;">
+                                1. حالة الحيود / عدم المطابقة (Deviation/Incident and non-conformance)
+                            </span>
+                        </div>
+
+                        <!-- Rows/Columns (no table) inside a bordered box -->
+                        <div class="row"
+                             style="display:flex; flex-wrap:wrap; align-items:flex-start; margin-top:7px; width:100%; gap:20px;">
+                            <div class="col" style="max-width:40%; text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    <span t-field="o.batch_code"/>
+                                    :رقم التشغيل/رقم المراقبة/الكود
+                                    <br/>
+                                    (Code/QC.No/B.No)
+                                </div>
+                            </div>
+                            <div class="col" style="max-width:60%; text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    <span t-field="o.product_id.name"/>
+                                    :اسم المستحضر/الخامه/الجهاز/الأخري
+                                    <br/>
+                                    (Product Name/Row Material/Instrument/Other)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:5px; width:100%; padding-bottom: 8px; border-bottom: 1px solid #000;">
+                            <div style="text-align:right;">
+                                <div class="label" style="margin-right: 15px;">
+                                    :(Product Type)
+                                    نوع المنتج
+                                </div>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'intermediate'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Intermediate)
+                                    مواد وسيطة
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'raw_material'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Raw Material)
+                                    خاص
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'instrument'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Instrument)
+                                    جهاز
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'method'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Method)
+                                    طريقة العمل
+                                </span>
+                                <br/>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'other'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Other)
+                                    اخري
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.product_type == 'finished_product'">☑</t>
+                                    <t t-else="">☐</t>
+                                    (Finished Product)
+                                    منتج نهائي
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div style="text-align:right;">
+                                <span dir="rtl" style="font-weight:bold;">
+                                    2. وصف حالة الحيود/عدم المطابقة: (بواسطة القسم مكتشف الحالة) (Description of the
+                                    Deviation Case)
+                                </span>
+                                <div style="display:-webkit-box;
+                                    -webkit-line-clamp:3;
+                                    -webkit-box-orient:vertical;
+                                    overflow:hidden;
+                                    text-overflow:ellipsis;
+                                    max-height:4.5em;">
+                                    <t t-raw="o.deviation_description"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px; border-bottom: 1px solid #000;">
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    ............... :التوقيع/التاريخ
+                                    <br/>
+                                    (Date/sign)
+                                </div>
+                            </div>
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    ............... : مدير القسم
+                                    <br/>
+                                    (Section Head)
+                                </div>
+                            </div>
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    ............... : التوقيع/التاريخ
+                                    <br/>
+                                    (Date/sign)
+                                </div>
+                            </div>
+                            <div class="col" style="text-align:right;">
+                                <div style="text-align:right;">
+                                    ............... :الاسم
+                                    <br/>
+                                    (Name)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div class="label" style="text-align:right;">
+                                <div>
+                                    <span style="margin-right: 15px;">
+                                        <t t-if="o.category_deviation == 'critical'">☑</t>
+                                        <t t-else="">☐</t>
+                                        Critical
+                                    </span>
+
+                                    <span style="margin-right: 15px;">
+                                        <t t-if="o.category_deviation == 'major'">☑</t>
+                                        <t t-else="">☐</t>
+                                        Major
+                                    </span>
+
+                                    <span style="margin-right: 15px;">
+                                        <t t-if="o.category_deviation == 'minor'">☑</t>
+                                        <t t-else="">☐</t>
+                                        Minor
+                                    </span>
+                                    <span dir="rtl" style="font-weight:bold;">
+                                        3. تصنيف حالة الحيود/ عدم المطابقة (Category Deviation):
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div class="label" style="text-align:right; ">
+                                <span dir="rtl" style="font-weight:bold;">
+                                    4. توجيه الحيود/عدم المطابقه للدراسه و ذالك لفحص حالة الحيود/عدم المطابقه و اقتراح
+                                    الإجراءات التصحيحية و الوقائية غذا لزم الامر و موافاتنا بالتقرير
+                                </span>
+                                <br/>
+                                (Direction Deviation To Concerned Department To make root cause and suggest corrective
+                                and preventive Action)
+                                <br/>
+                                <div style="display:-webkit-box;
+                                    -webkit-line-clamp:3;
+                                    -webkit-box-orient:vertical;
+                                    overflow:hidden;
+                                    text-overflow:ellipsis;
+                                    max-height:4.5em;">
+                                    <t t-raw="o.direction_deviation"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px; border-bottom: 1px solid #000;">
+                            <div class="col" style="text-align:right; margin-right:80px;">
+                                <div class="label" style="text-align:right;">
+                                    (QA Manager) مدير توكيد الجوده
+                                    <br/>
+                                    ............... : (Name/Date) الاسم/التاريخ
+                                </div>
+                            </div>
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    رأيس قسم متابعة و ضبط العمليات الإنتاجيه
+                                    <br/>
+                                    (Process Monitoring section Head)
+                                    <br/>
+                                    ............... : (Name/Date) الاسم/التاريخ
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div class="label" style="text-align:right;">
+                                <span dir="rtl" style="font-weight:bold;">
+                                    5. تقرير الدراسة و الاسباب المحتملة لحدوث المشكلة (Investigation and Root cause
+                                    analysis):
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row"
+                             style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div class="label" style="text-align:left;">
+                                Concluding the root cause analysis and it's type:
+                                <br/>
+                                Type of root cause:
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'machine'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Machine
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'material'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Material
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'man'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Man
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'document'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Document
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'measurement'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Measurement
+                                </span>
+                                <span style="margin-right: 15px;">
+                                    <t t-if="o.root_cause_type == 'method'">☑</t>
+                                    <t t-else="">☐</t>
+                                    Method "Process"
+                                </span>
+                                <br/>
+                                <div class="text-center" style="margin:0px;padding:0px;">
+                                    <span style="margin-right: 15px;">
+                                        <t t-if="o.root_cause_type == 'system_failure'">☑</t>
+                                        <t t-else="">☐</t>
+                                        System Failure
+                                    </span>
+                                    <span style="margin-right: 15px;">
+                                        <t t-if="o.root_cause_type == 'other'">☑</t>
+                                        <t t-else="">☐</t>
+                                        Other
+                                    </span>
+                                </div>
+                                <div style="display:-webkit-box;
+                                    -webkit-line-clamp:3;
+                                    -webkit-box-orient:vertical;
+                                    overflow:hidden;
+                                    text-overflow:ellipsis;
+                                    max-height:4.5em;">
+                                    <t t-raw="o.investigation_analysis"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:7px; width:100%; padding-bottom: 8px;">
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    ............... : (Sign) توقيع القائم بالدراسه
+                                </div>
+                            </div>
+                            <div class="col" style="text-align:right;">
+                                <div class="label" style="text-align:right;">
+                                    ............... : (Date) التاريخ
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer">
+                    <div style="text-align:center; font-size:12px;">
+                        Page
+                        <span class="page"/>
+                        of
+                        <span class="topage"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

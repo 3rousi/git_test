@@ -1,0 +1,27 @@
+<odoo>
+    <menuitem
+        id="menu_ipc_root"
+        name="IPC Management"
+        parent="mrp.menu_mrp_root"
+        sequence="99"/>
+
+    <menuitem
+        id="menu_ipc_test_type_library"
+        name="Test Library"
+        parent="ipc_management.menu_ipc_root"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_action_ipc_test_type"
+        name="Test Types"
+        parent="ipc_management.menu_ipc_test_type_library"
+        action="action_ipc_test_type"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_action_ipc_test_category"
+        name="Test Categories"
+        parent="ipc_management.menu_ipc_test_type_library"
+        action="action_ipc_test_category"
+        sequence="20"/>
+</odoo>

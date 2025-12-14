@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="inherit_view_picking_form" model="ir.ui.view">
+        <field name="name">inherit.view.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header//button[@name='do_print_picking']" position="before">
+                <button name="button_action_approve" string="Approve" type="object" class="oe_highlight"
+                        invisible="not has_approve_group or not is_storage_operation or approved or state != 'assigned'  or quality_check_todo"/>
+                <field name="has_approve_group" invisible="1"/>
+                <field name="is_storage_operation" invisible="1"/>
+                <field name="approved" invisible="1"/>
+                <field name="to_approve" invisible="1"/>
+            </xpath>
+            <xpath expr="//header//button[@name='button_validate'][1]" position="attributes">
+                <attribute name="invisible" separator=" or " add="not approved and is_storage_operation"/>
+            </xpath>
+            <xpath expr="//header//button[@name='button_validate'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <!--<attribute name="invisible" separator=" or " add="not approved and is_storage_operation"/>-->
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_internal_search_inherit" model="ir.ui.view">
+        <field name="name">view.picking.internal.search.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='available']" position="after">
+                <filter name="to_approve" string="TO Approve" domain="[('to_approve','=',True)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="vpicktree_inherit_list" model="ir.ui.view">
+        <field name="name">vpicktree.inherit.list</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="to_approve" optional="show" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

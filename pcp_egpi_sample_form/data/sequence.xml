@@ -1,0 +1,8 @@
+<odoo>
+    <record id="sequence_sample_form" model="ir.sequence">
+        <field name="name">Version No</field>
+        <field name="code">egpi.quality.check</field>
+         <field name="prefix"></field>
+        <field name="padding">2</field>
+    </record>
+</odoo>

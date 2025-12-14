@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quality_check_view_form_inherit" model="ir.ui.view">
+        <field name="name">quality.check.view.form.inherit</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='notes']" position="after">
+                <page string="Sample Form Details" name="sample_form">
+                    <group>
+                        <group string="General Information">
+                            <field name="effective_date"/>
+                            <field name="review_date"/>
+                            <field name="version_no"/>
+                            <field name="department_id"/>
+                            <field name="report_no"/>
+                            <field name="check_date"/>
+                        </group>
+                        <group string="Product Information">
+                            <field name="batch_code"/>
+                            <field name="product_type"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Deviation Details">
+                            <field name="category_deviation"/>
+                            <field name="deviation_description"/>
+                            <field name="direction_deviation"/>
+                        </group>
+                        <group string="Root Cause Analysis">
+                            <field name="root_cause_type"/>
+                            <field name="investigation_analysis"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vendor_kpis,access.vendor.kpis,model_vendor_kpis,,1,1,1,1
+access_kpis_line,access.kpis.line,model_kpis_line,,1,1,1,1

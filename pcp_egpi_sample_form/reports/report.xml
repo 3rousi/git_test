@@ -1,0 +1,11 @@
+<odoo>
+    <record id="report_quality_check" model="ir.actions.report">
+        <field name="name">Quality Check</field>
+        <field name="model">quality.check</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">pcp_egpi_sample_form.report_quality_check_template</field>
+        <field name="binding_model_id" ref="quality_control.model_quality_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="pcp_egpi_sample_form.paper_format_quality_check"/>
+    </record>
+</odoo>

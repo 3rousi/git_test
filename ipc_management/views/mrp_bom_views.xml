@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_routing_workcenter_view_form_inherit_ipc" model="ir.ui.view">
+        <field name="name">mrp.routing.workcenter.form.inherit.ipc</field>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='workcenter_id']" position="after">
+                <field name="ipc_test_type_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

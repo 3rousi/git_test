@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="user_approval_limit_view_list" model="ir.ui.view">
+        <field name="name">user.approval.limit.view.list</field>
+        <field name="model">approval.limit</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="user_id" options="{'no_create':True}"/>
+                <field name="job_id" options="{'no_create':True}"/>
+                <field name="app_to" string="Approve To"/>
+            </list>
+        </field>
+    </record>
+    <record id="user_approval_limit_action" model="ir.actions.act_window">
+        <field name="name">Approvals limit</field>
+        <field name="res_model">approval.limit</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                    Create an Approval limits
+                </p>
+        </field>
+    </record>
+    <menuitem id="user_approval_limit_menu"
+              name="Approvals Limit"
+              sequence="20"
+              parent="approvals.approvals_menu_config"
+              action="user_approval_limit_action"/>
+</odoo>
